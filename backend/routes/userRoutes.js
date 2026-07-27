@@ -304,6 +304,11 @@ router.post("/login", async (req, res) => {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
+    if (user.role === "admin" && !user.isVerified) {
+      user.isVerified = true;
+      await user.save();
+    }
+
     if (!user.isVerified) {
       return res.status(400).json({
         message: "Account not verified. Please verify your email first.",

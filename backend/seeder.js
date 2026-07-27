@@ -22,7 +22,8 @@ const seedData=async()=>{
             name:"Syed Ibrahim Ali",
             email:"syedibrahimali1111@gmail.com",
             password:"123456",
-            role:"admin"
+            role:"admin",
+            isVerified: true
         });
 
         const UserID = createdUser._id;
