@@ -35,8 +35,8 @@ const FeaturedCollection = () => {
         {/* Image Content */}
         <div className='lg:w-1/2 h-[400px] md:h-[500px] w-full relative overflow-hidden'>
           <img 
-            src="/images/hadi/6.jpeg" 
-            alt="Hadi Decor Featured Italian Marble Table" 
+            src="/images/hero-featured.jpg" 
+            alt="Hadi Decor Luxury Home Interiors" 
             className='w-full h-full object-cover object-center scale-105 hover:scale-100 transition-transform duration-1000 ease-out'
             loading='lazy'
           />

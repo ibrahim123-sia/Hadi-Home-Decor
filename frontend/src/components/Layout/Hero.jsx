@@ -8,9 +8,9 @@ const Hero = () => {
       {/* Background Image with Dark & Gold Overlay */}
       <div className="relative w-full h-[75vh] min-h-[550px] max-h-[850px]">
         <img 
-          src="/images/hadi/1.jpeg" 
-          alt="Hadi Decor Luxury Living Room Lighting" 
-          className="w-full h-full object-cover object-center opacity-40 scale-105 transition-transform duration-1000 ease-out"
+          src="/images/hero-main.jpg" 
+          alt="Hadi Decor Luxury Home & Interior Lighting" 
+          className="w-full h-full object-cover object-center opacity-50 scale-105 transition-transform duration-1000 ease-out"
         />
         {/* Multi-layered luxury gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0f141d] via-[#0f141d]/85 to-transparent" />

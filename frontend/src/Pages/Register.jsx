@@ -222,7 +222,7 @@ const Register = () => {
       {/* Right Hero Image Column */}
       <div className="hidden md:block w-1/2 relative overflow-hidden bg-[#0f141d]">
         <img
-          src="/images/hadi/6.jpeg"
+          src="/images/hero-register.jpg"
           alt="Hadi Decor Register"
           className="h-full w-full object-cover opacity-80"
         />

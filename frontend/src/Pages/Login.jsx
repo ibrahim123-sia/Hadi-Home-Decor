@@ -246,7 +246,7 @@ const Login = () => {
 
       {/* Right Hero Image Column */}
       <div className="hidden md:block w-1/2 relative overflow-hidden bg-[#0f141d]">
-        <img src="/images/hadi/1.jpeg" alt="Hadi Decor Login" className="h-full w-full object-cover opacity-80" />
+        <img src="/images/hero-login.jpg" alt="Hadi Decor Login" className="h-full w-full object-cover opacity-80" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0f141d] via-[#0f141d]/40 to-transparent"></div>
         <div className="absolute bottom-12 left-12 right-12 text-white">
           <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400 block mb-2">Royal Pakistani Decor</span>
