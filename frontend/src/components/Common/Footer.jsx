@@ -6,6 +6,7 @@ import { RiTwitterXLine } from 'react-icons/ri'
 import { FiPhoneCall, FiMapPin, FiMail } from 'react-icons/fi'
 import { toast } from 'react-toastify'
 import axios from 'axios'
+import { BACKEND_URL } from '../../config'
 
 const Footer = () => {
   const [email, setEmail] = useState('')
@@ -28,7 +29,7 @@ const Footer = () => {
     try {
       setLoading(true)
       const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/subscribe`, 
+        `${BACKEND_URL}/api/subscribe`, 
         { email: email.trim().toLowerCase() }
       )
 

@@ -1,7 +1,8 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { BACKEND_URL } from "../../config";
 
-const API_URL = `${import.meta.env.VITE_BACKEND_URL}`;
+const API_URL = BACKEND_URL;
 
 
 //async thunk to fetch admin products

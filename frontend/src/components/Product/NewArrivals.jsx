@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import axios from "axios";
 import { formatPrice } from "../../utils/formatPrice";
+import { BACKEND_URL } from "../../config";
 
 const NewArrivals = () => {
   const scrollRef = useRef(null);
@@ -21,7 +22,7 @@ const NewArrivals = () => {
         setLoading(true);
         setError(null);
         const response = await axios.get(
-          `${import.meta.env.VITE_BACKEND_URL}/api/products/new-arrivals`
+          `${BACKEND_URL}/api/products/new-arrivals`
         );
         
         const products = Array.isArray(response.data) ? response.data : [];

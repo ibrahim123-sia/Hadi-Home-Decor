@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { BACKEND_URL } from "../../config";
 
 const AddProductPage = () => {
   const navigate = useNavigate();
@@ -57,7 +58,7 @@ const AddProductPage = () => {
         formData.append("image", files[i]);
 
         const { data } = await axios.post(
-          `${import.meta.env.VITE_BACKEND_URL}/api/upload`,
+          `${BACKEND_URL}/api/upload`,
           formData,
           {
             headers: { "Content-Type": "multipart/form-data" },
@@ -103,7 +104,7 @@ const AddProductPage = () => {
       const token = localStorage.getItem("userToken"); 
 
       const { data } = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/products`,
+        `${BACKEND_URL}/api/products`,
         productData,
         {
           headers: {

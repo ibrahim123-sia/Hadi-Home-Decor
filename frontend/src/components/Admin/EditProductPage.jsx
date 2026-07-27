@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import {useDispatch, useSelector} from "react-redux"
 import {fetchProductDetails, updateProduct} from "../../redux/slices/productSlice"
 import axios from "axios";
+import { BACKEND_URL } from "../../config";
 
 const EditProductPage = () => {
   const dispatch = useDispatch();
@@ -52,7 +53,7 @@ const EditProductPage = () => {
 
     try {
       setUploading(true);
-      const {data} = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/upload`, formData,
+      const {data} = await axios.post(`${BACKEND_URL}/api/upload`, formData,
         {
           headers: {
             "Content-Type": "multipart/form-data"

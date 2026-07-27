@@ -8,6 +8,7 @@ import FeaturedCollection from "../components/Product/FeaturedCollection";
 import FeaturesSection from "../components/Product/FeaturesSection";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
+import { BACKEND_URL } from "../config";
 import { fetchProductsByFilters } from "../redux/slices/productSlice";
 
 const Home = () => {
@@ -28,7 +29,7 @@ const Home = () => {
     const fetchBestSeller = async () => {
       try {
         const response = await axios.get(
-          `${import.meta.env.VITE_BACKEND_URL}/api/products/best-seller`
+          `${BACKEND_URL}/api/products/best-seller`
         );
         setbestSellerProduct(response.data);
       } catch (err) {

@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { BACKEND_URL } from "../../config";
 
 //helper fucntion to load cart from localstorage
 
@@ -19,7 +20,7 @@ export const fetchCart = createAsyncThunk(
   async ({ userId, guestId }, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_BACKEND_URL}/api/cart`,
+        `${BACKEND_URL}/api/cart`,
         {
           params: { userId, guestId },
         }
@@ -41,7 +42,7 @@ export const addToCart = createAsyncThunk(
   ) => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/cart`,
+        `${BACKEND_URL}/api/cart`,
         {
           productId,
           quantity,
@@ -68,7 +69,7 @@ export const updateCartItemQuantity = createAsyncThunk(
   ) => {
     try {
       const response = await axios.put(
-        `${import.meta.env.VITE_BACKEND_URL}/api/cart`,
+        `${BACKEND_URL}/api/cart`,
         {
           productId,
           quantity,
@@ -93,7 +94,7 @@ export const removeFromCart = createAsyncThunk(
     try {
       const response = await axios({
         method: "DELETE",
-        url: `${import.meta.env.VITE_BACKEND_URL}/api/cart`,
+        url: `${BACKEND_URL}/api/cart`,
         data: { productId, guestId, userId, size, color },
       });
       return response.data;
@@ -110,7 +111,7 @@ export const mergeCart = createAsyncThunk(
   async ({ guestId }, { rejectWithValue }) => { // Remove userId parameter
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/cart/merge`,
+        `${BACKEND_URL}/api/cart/merge`,
         { guestId }, // Send only guestId
         {
           headers: {

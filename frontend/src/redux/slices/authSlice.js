@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { BACKEND_URL } from "../../config";
 
 const getUserFromStorage = () => {
   try {
@@ -31,7 +32,7 @@ export const loginUser = createAsyncThunk(
   async (userData, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/users/login`,
+        `${BACKEND_URL}/api/users/login`,
         userData
       );
       localStorage.setItem("userInfo", JSON.stringify(response.data.user));
@@ -49,7 +50,7 @@ export const registerUser = createAsyncThunk(
   async (userData, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/users/register`,
+        `${BACKEND_URL}/api/users/register`,
         userData
       );
       return response.data;
@@ -60,17 +61,15 @@ export const registerUser = createAsyncThunk(
 );
 
 // Verify OTP
-// Verify OTP
 export const verifyOtp = createAsyncThunk(
   "auth/verifyOtp",
   async (data, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/users/verify-otp`,
+        `${BACKEND_URL}/api/users/verify-otp`,
         data
       );
       
-      // ✅ FIX: Store token and user info
       if (response.data.token) {
         localStorage.setItem("userToken", response.data.token);
       }
@@ -85,14 +84,12 @@ export const verifyOtp = createAsyncThunk(
   }
 );
 
-
-
 export const forgotPassword = createAsyncThunk(
   "auth/forgotPassword",
   async (email, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/users/forgot-password`,
+        `${BACKEND_URL}/api/users/forgot-password`,
         { email }
       );
       return response.data;
@@ -102,13 +99,12 @@ export const forgotPassword = createAsyncThunk(
   }
 );
 
-
 export const resetPassword = createAsyncThunk(
   "auth/resetPassword",
   async ({ email, otp, newPassword }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/users/reset-password`,
+        `${BACKEND_URL}/api/users/reset-password`,
         { email, otp, newPassword }
       );
       return response.data;
@@ -118,31 +114,25 @@ export const resetPassword = createAsyncThunk(
   }
 );
 
-
-
-
 const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
     logout: (state) => {
       state.user = null;
-      state.guestId = `guest_${new Date().getTime()}`;
+      state.otpSent = false;
+      state.error = null;
       localStorage.removeItem("userInfo");
       localStorage.removeItem("userToken");
-      localStorage.setItem("guestId", state.guestId);
     },
     resetOtpState: (state) => {
       state.otpSent = false;
       state.error = null;
     },
-    clearError: (state) => {
-      state.error = null;
-    }
   },
   extraReducers: (builder) => {
     builder
-      // Login reducers
+      // Login User
       .addCase(loginUser.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -155,8 +145,7 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = action.payload?.message || "Login failed";
       })
-
-      // Register reducers
+      // Register User
       .addCase(registerUser.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -169,8 +158,7 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = action.payload?.message || "Registration failed";
       })
-
-      // OTP verify reducers
+      // Verify OTP
       .addCase(verifyOtp.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -184,22 +172,19 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = action.payload?.message || "OTP verification failed";
       })
-
-       // Forgot password reducers
+      // Forgot Password
       .addCase(forgotPassword.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
       .addCase(forgotPassword.fulfilled, (state) => {
         state.loading = false;
-        state.otpSent = true;
       })
       .addCase(forgotPassword.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload?.message || "Failed to send OTP";
+        state.error = action.payload?.message || "Failed to send reset email";
       })
-      
-      // Reset password reducers
+      // Reset Password
       .addCase(resetPassword.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -209,12 +194,10 @@ const authSlice = createSlice({
       })
       .addCase(resetPassword.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload?.message || "Password reset failed";
+        state.error = action.payload?.message || "Failed to reset password";
       });
-
-  }
+  },
 });
 
-export const { logout, resetOtpState, clearError } = authSlice.actions;
-
+export const { logout, resetOtpState } = authSlice.actions;
 export default authSlice.reducer;

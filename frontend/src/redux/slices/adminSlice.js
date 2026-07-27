@@ -1,11 +1,12 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { BACKEND_URL } from "../../config";
 
 
 export const fetchUsers = createAsyncThunk("admin/fetchUsers", async () => {
   const token = `Bearer ${localStorage.getItem("userToken")}`; 
   const response = await axios.get(
-    `${import.meta.env.VITE_BACKEND_URL}/api/admin/users`,
+    `${BACKEND_URL}/api/admin/users`,
     { headers: { Authorization: token } }
   );
   return response.data;
@@ -17,7 +18,7 @@ export const addUser = createAsyncThunk(
   async (userData, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/admin/users`,
+        `${BACKEND_URL}/api/admin/users`,
         userData,
         {
           headers: {
@@ -37,7 +38,7 @@ export const updateUser = createAsyncThunk(
   "admin/updateUser",
   async ({ id, name, email, role }) => {
     const response = await axios.put(
-      `${import.meta.env.VITE_BACKEND_URL}/api/admin/users/${id}`,
+      `${BACKEND_URL}/api/admin/users/${id}`,
       { name, email, role },
       {
         headers: {
@@ -52,7 +53,7 @@ export const updateUser = createAsyncThunk(
 //delete user
 export const deleteUser = createAsyncThunk("admin/deleteUser", async (id) => {
   await axios.delete(
-    `${import.meta.env.VITE_BACKEND_URL}/api/admin/users/${id}`,
+    `${BACKEND_URL}/api/admin/users/${id}`,
     {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("userToken")}`,

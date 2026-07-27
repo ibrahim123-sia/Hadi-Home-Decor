@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { BACKEND_URL } from "../../config";
 import { useDispatch, useSelector } from "react-redux";
 import { createCheckout } from "../../redux/slices/checkoutSlice";
 import { mergeCart } from "../../redux/slices/cartSlice"; // Your existing action
@@ -93,7 +94,7 @@ const Checkout = () => {
         setCheckoutId(newCheckoutId);
 
         await axios.put(
-          `${import.meta.env.VITE_BACKEND_URL}/api/checkout/${newCheckoutId}/pay`,
+          `${BACKEND_URL}/api/checkout/${newCheckoutId}/pay`,
           {
             paymentStatus: "paid",
             paymentDetails: { method: "Cash on Delivery" },
@@ -106,7 +107,7 @@ const Checkout = () => {
         );
 
         await axios.post(
-          `${import.meta.env.VITE_BACKEND_URL}/api/checkout/${newCheckoutId}/finalize`,
+          `${BACKEND_URL}/api/checkout/${newCheckoutId}/finalize`,
           {},
           {
             headers: {
