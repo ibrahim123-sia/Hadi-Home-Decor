@@ -35,8 +35,12 @@ export const loginUser = createAsyncThunk(
         `${BACKEND_URL}/api/users/login`,
         userData
       );
-      localStorage.setItem("userInfo", JSON.stringify(response.data.user));
-      localStorage.setItem("userToken", response.data.token);
+      try {
+        localStorage.setItem("userInfo", JSON.stringify(response.data.user));
+        localStorage.setItem("userToken", response.data.token);
+      } catch (e) {
+        console.warn("Storage write error on mobile:", e);
+      }
       return response.data.user;
     } catch (error) {
       return rejectWithValue(error.response?.data);
@@ -70,11 +74,15 @@ export const verifyOtp = createAsyncThunk(
         data
       );
       
-      if (response.data.token) {
-        localStorage.setItem("userToken", response.data.token);
-      }
-      if (response.data.user) {
-        localStorage.setItem("userInfo", JSON.stringify(response.data.user));
+      try {
+        if (response.data.token) {
+          localStorage.setItem("userToken", response.data.token);
+        }
+        if (response.data.user) {
+          localStorage.setItem("userInfo", JSON.stringify(response.data.user));
+        }
+      } catch (e) {
+        console.warn("Storage write error on mobile:", e);
       }
       
       return response.data.user;
