@@ -59,7 +59,13 @@ router.post("/", protect, admin, async (req, res) => {
     res.status(201).json(createdProduct);
   } catch (error) {
     console.error(error);
-    res.status(500).send("server error");
+    if (error.name === "ValidationError") {
+      return res.status(400).json({ message: `Validation Error: ${error.message}` });
+    }
+    if (error.code === 11000) {
+      return res.status(400).json({ message: "Duplicate key error: A product with this SKU already exists." });
+    }
+    res.status(500).json({ message: error.message || "Server error" });
   }
 });
 
@@ -130,7 +136,13 @@ router.put("/:id", protect, admin, async (req, res) => {
     }
   } catch (error) {
     console.error(error);
-    res.status(500).send("Server Error");
+    if (error.name === "ValidationError") {
+      return res.status(400).json({ message: `Validation Error: ${error.message}` });
+    }
+    if (error.code === 11000) {
+      return res.status(400).json({ message: "Duplicate key error: A product with this SKU already exists." });
+    }
+    res.status(500).json({ message: error.message || "Server Error" });
   }
 });
 

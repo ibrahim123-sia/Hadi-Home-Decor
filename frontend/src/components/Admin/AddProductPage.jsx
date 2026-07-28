@@ -9,8 +9,12 @@ const AddProductPage = () => {
     name: "",
     description: "",
     price: 0,
+    discountPrice: 0,
     countInStock: 0,
     sku: "",
+    category: "",
+    collections: "General",
+    gender: "",
     sizes: [],
     colors: [],
     images: [],
@@ -36,12 +40,12 @@ const AddProductPage = () => {
   };
 
   const handleSizesChange = (e) => {
-    const sizes = e.target.value.split(",").map((size) => size.trim());
+    const sizes = e.target.value.split(",").map((size) => size.trim()).filter(Boolean);
     setProductData((prev) => ({ ...prev, sizes }));
   };
 
   const handleColorsChange = (e) => {
-    const colors = e.target.value.split(",").map((color) => color.trim());
+    const colors = e.target.value.split(",").map((color) => color.trim()).filter(Boolean);
     setProductData((prev) => ({ ...prev, colors }));
   };
 
@@ -82,7 +86,7 @@ const AddProductPage = () => {
       alert(`${uploadedImages.length} image(s) uploaded successfully!`);
     } catch (err) {
       console.error("Image upload failed", err);
-      alert("Failed to upload images: " + err.message);
+      alert("Failed to upload images: " + (err.response?.data?.message || err.message));
     } finally {
       setIsSubmitting(false);
       setUploadProgress(0);
@@ -99,13 +103,23 @@ const AddProductPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!productData.category || !productData.category.trim()) {
+      alert("Please enter a category for the product.");
+      return;
+    }
+
     try {
       setIsSubmitting(true);
       const token = localStorage.getItem("userToken"); 
 
+      const payload = {
+        ...productData,
+        discountPrice: Number(productData.discountPrice) || Number(productData.originalPrice) || 0,
+      };
+
       const { data } = await axios.post(
         `${BACKEND_URL}/api/products`,
-        productData,
+        payload,
         {
           headers: {
             "Content-Type": "application/json",
@@ -118,13 +132,14 @@ const AddProductPage = () => {
       navigate("/admin/products");
     } catch (err) {
       console.error("Failed to create product:", err.response?.data || err.message);
-      alert("Failed to create product: " + (err.response?.data?.message || err.message));
+      const errorMsg = typeof err.response?.data === 'string' 
+        ? err.response.data 
+        : (err.response?.data?.message || err.message);
+      alert("Failed to create product: " + errorMsg);
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4 sm:px-6 lg:px-8">
@@ -135,7 +150,7 @@ const AddProductPage = () => {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className={labelClass}>Product Name</label>
+            <label className={labelClass}>Product Name *</label>
             <input
               type="text"
               name="name"
@@ -147,7 +162,7 @@ const AddProductPage = () => {
           </div>
 
           <div>
-            <label className={labelClass}>Description</label>
+            <label className={labelClass}>Description *</label>
             <textarea
               name="description"
               value={productData.description}
@@ -158,9 +173,48 @@ const AddProductPage = () => {
             />
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <label className={labelClass}>Category *</label>
+              <input
+                type="text"
+                name="category"
+                value={productData.category}
+                onChange={handleChange}
+                className={inputClass}
+                placeholder="e.g. Home Decor, Wall Art"
+                required
+              />
+            </div>
+
+            <div>
+              <label className={labelClass}>Collection</label>
+              <input
+                type="text"
+                name="collections"
+                value={productData.collections}
+                onChange={handleChange}
+                className={inputClass}
+                placeholder="e.g. General, Living Room"
+              />
+            </div>
+
+            <div>
+              <label className={labelClass}>Gender / Target</label>
+              <input
+                type="text"
+                name="gender"
+                value={productData.gender}
+                onChange={handleChange}
+                className={inputClass}
+                placeholder="e.g. Unisex, Home"
+              />
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className={labelClass}>Price (Rs.)</label>
+              <label className={labelClass}>Price (Rs.) *</label>
               <input
                 type="number"
                 name="price"
@@ -174,11 +228,11 @@ const AddProductPage = () => {
             </div>
 
             <div>
-              <label className={labelClass}>Original Price (Rs.)</label>
+              <label className={labelClass}>Discount / Original Price (Rs.)</label>
               <input
                 type="number"
-                name="originalPrice"
-                value={productData.originalPrice}
+                name="discountPrice"
+                value={productData.discountPrice}
                 onChange={handleChange}
                 className={inputClass}
                 min="0"
@@ -187,7 +241,7 @@ const AddProductPage = () => {
             </div>
 
             <div>
-              <label className={labelClass}>Count in Stock</label>
+              <label className={labelClass}>Count in Stock *</label>
               <input
                 type="number"
                 name="countInStock"
@@ -207,19 +261,19 @@ const AddProductPage = () => {
                 value={productData.brand}
                 onChange={handleChange}
                 className={inputClass}
-                required
               />
             </div>
           </div>
 
           <div>
-            <label className={labelClass}>SKU</label>
+            <label className={labelClass}>SKU *</label>
             <input
               type="text"
               name="sku"
               value={productData.sku}
               onChange={handleChange}
               className={inputClass}
+              placeholder="e.g. HD-DECOR-001"
               required
             />
           </div>
@@ -232,20 +286,19 @@ const AddProductPage = () => {
               value={productData.material}
               onChange={handleChange}
               className={inputClass}
-              required
+              placeholder="e.g. Wood, Metal, Fabric"
             />
           </div>
 
           <div>
             <label className={labelClass}>
-              Sizes (comma-separated, e.g., S, M, L)
+              Sizes (comma-separated, e.g., S, M, L or 12x12, 24x24)
             </label>
             <input
               type="text"
               value={productData.sizes.join(", ")}
               onChange={handleSizesChange}
               className={inputClass}
-              required
             />
           </div>
 
@@ -258,7 +311,6 @@ const AddProductPage = () => {
               value={productData.colors.join(", ")}
               onChange={handleColorsChange}
               className={inputClass}
-              required
             />
           </div>
 

@@ -26,7 +26,7 @@ export const createProduct = createAsyncThunk(
   async (productData) => {
     const USER_TOKEN = `Bearer ${localStorage.getItem("userToken")}`;
     const response = await axios.post(
-      `${API_URL}/api/admin/products`,
+      `${API_URL}/api/products`,
       productData,
       {
         headers: {
@@ -44,7 +44,7 @@ export const updateProduct = createAsyncThunk(
   async ({ id, productData }) => {
     const USER_TOKEN = `Bearer ${localStorage.getItem("userToken")}`;
     const response = await axios.put(
-      `${API_URL}/api/admin/products/${id}`,
+      `${API_URL}/api/products/${id}`,
       productData,
       {
         headers: {
