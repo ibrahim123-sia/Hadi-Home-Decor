@@ -13,9 +13,8 @@
 ![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=for-the-badge&logo=mongoose&logoColor=white)
 ![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
 ![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)
-![PayPal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)
 
-HADI DECOR is a production-style MERN e-commerce storefront and admin dashboard for a luxury home decor and lighting brand. Shoppers can browse collections, filter products, manage a cart, and check out with PayPal, while a role-protected admin panel handles products, orders, and users. Authentication is secured with JWT and email-based OTP verification, and product imagery is served through Cloudinary.
+HADI DECOR is a production-style MERN e-commerce storefront and admin dashboard for a luxury home decor and lighting brand. Shoppers can browse collections, filter products, manage a cart, and check out with cash on delivery, while a role-protected admin panel handles products, orders, and users. Authentication is secured with JWT and email-based OTP verification, and product imagery is served through Cloudinary.
 
 <p align="center">
   <img src="preview.png" alt="HADI DECOR preview" />
@@ -26,8 +25,7 @@ HADI DECOR is a production-style MERN e-commerce storefront and admin dashboard 
 - **Storefront** — Home page with hero, featured collection, and new arrivals, plus dedicated collection pages.
 - **Product browsing & filters** — Collection pages with a filter sidebar and product grid; individual product detail pages.
 - **Authentication** — Registration with email OTP verification, JWT-based login, and OTP-driven forgot/reset password flow.
-- **Cart & checkout** — Shopping cart, checkout flow, and order confirmation.
-- **PayPal payments** — Client-side PayPal integration via `@paypal/react-paypal-js`.
+- **Cart & checkout** — Shopping cart, cash-on-delivery checkout, and order confirmation.
 - **Orders** — Customer order history ("My Orders") and detailed order tracking with status (Processing, Shipped, Delivered, Cancelled).
 - **Admin dashboard** — Role-protected admin area for managing products (create, edit, list), orders, and users.
 - **Image uploads** — Product images uploaded to Cloudinary via Multer (in-memory) and streamed with streamifier.
@@ -46,7 +44,6 @@ HADI DECOR is a production-style MERN e-commerce storefront and admin dashboard 
 - Axios
 - React Icons
 - React Toastify & Sonner (notifications)
-- `@paypal/react-paypal-js`
 
 **Backend**
 - Node.js + Express
@@ -72,7 +69,6 @@ HADI DECOR is a production-style MERN e-commerce storefront and admin dashboard 
 - A MongoDB database (local or Atlas)
 - Cloudinary account (for image uploads)
 - Gmail (or SMTP) credentials for OTP email
-- PayPal developer credentials (for checkout)
 
 ### Installation
 
